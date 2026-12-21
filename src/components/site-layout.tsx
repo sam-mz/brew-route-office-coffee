@@ -115,7 +115,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <div>
             <h4 className="mb-4 text-primary-foreground">Delivery</h4>
             <p className="text-sm text-sand">
-              Offices within 10 km. Within 3 km ₹29 · 3–6 km ₹49 · 6–10 km ₹79.
+              Offices within 10 km. Within 3 km ৳29 · 3–6 km ৳49 · 6–10 km ৳79.
             </p>
           </div>
         </div>

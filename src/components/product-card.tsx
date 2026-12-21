@@ -8,12 +8,16 @@ import { formatPrice } from "@/lib/pricing";
 import { addToCart } from "@/lib/store";
 
 export function ProductCard({ product }: { product: Product }) {
-  const Icon = product.icon;
   return (
     <article className="flex flex-col rounded-3xl bg-card p-4 shadow-soft transition-transform duration-100 hover:-translate-y-[3px]">
-      <div className="mb-3 flex h-[120px] items-center justify-center rounded-2xl bg-muted text-tan">
-        <Icon className="size-9" aria-hidden />
-      </div>
+      <img
+        src={product.image}
+        alt={product.name}
+        loading="lazy"
+        width={640}
+        height={480}
+        className="mb-3 aspect-[4/3] w-full rounded-2xl bg-muted object-cover"
+      />
       <h3 className="mb-0.5 text-base font-semibold">{product.name}</h3>
       <p className="mb-2 text-xs text-muted-foreground">{product.desc}</p>
       <div className="mt-auto flex items-center justify-between pt-2">

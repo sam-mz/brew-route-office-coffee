@@ -145,8 +145,8 @@ function Index() {
         <div className="rounded-[20px] bg-primary p-5 shadow-soft">
           <h3 className="text-[1.3rem] text-primary-foreground">Delivery area</h3>
           <p className="text-sand">
-            We currently deliver to offices within 10 km. Delivery fee: within 3 km ₹29, 3–6 km ₹49, 6–10 km
-            ₹79. Over 10 km – contact us.
+            We currently deliver to offices within 10 km. Delivery fee: within 3 km ৳29, 3–6 km ৳49, 6–10 km
+            ৳79. Over 10 km – contact us.
           </p>
         </div>
       </section>

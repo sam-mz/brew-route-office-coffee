@@ -2,7 +2,7 @@
 export const MAX_DELIVERY_KM = 10;
 
 /**
- * Delivery fee in rupees for a distance in km.
+ * Delivery fee in Bangladeshi taka for a distance in km.
  * Returns null when the office is outside the delivery area (or the distance is not valid).
  */
 export function deliveryFeeFor(distanceKm: number): number | null {
@@ -14,5 +14,6 @@ export function deliveryFeeFor(distanceKm: number): number | null {
 }
 
 export function formatPrice(amount: number): string {
-  return `₹${amount.toLocaleString("en-IN")}`;
+  // Taka sign with South Asian digit grouping (1,00,000).
+  return `৳${amount.toLocaleString("en-IN")}`;
 }
