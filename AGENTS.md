@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Saved data (cart, orders) is read and written only through `src/lib/store.ts`; pages never touch browser storage directly. Why: one place to swap for Lovable Cloud later.
+- Menu and package data live in `src/lib/catalog.ts`; delivery fee rules in `src/lib/pricing.ts` with tests in `src/test/pricing.test.ts`. Why: business rules stay testable and out of pages.
+- Screens that are not connected to a backend show `DemoNotice` and never report a fake success. Why: users must be able to tell a demo from a working feature.

@@ -1,23 +1,155 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { CheckCircle2, Clock, MapPin, Smartphone, Star } from "lucide-react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import hero from "@/assets/hero-office-coffee.jpg.asset.json";
+import { PillButton } from "@/components/pill-button";
+import { PackageCard, ProductCard } from "@/components/product-card";
+import { CATEGORIES, PACKAGES, PRODUCTS } from "@/lib/catalog";
+import { seo } from "@/lib/seo";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: seo(
+      "Brew & Co · Office Coffee Delivery",
+      "Fresh coffee, team meeting boxes and office party packages delivered right to your desk.",
+    ),
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const STEPS = [
+  { icon: Smartphone, title: "Choose your items", text: "Browse menu or pick a package" },
+  { icon: MapPin, title: "Enter office address", text: "We'll calculate delivery fee" },
+  { icon: Clock, title: "Schedule delivery", text: "ASAP or choose a time" },
+  { icon: CheckCircle2, title: "Track your order", text: "From brewing to your floor" },
+];
+
+const REVIEWS = [
+  { quote: "Our team loves the morning coffee boxes. Always on time and hot!", by: "Sarah, Team Lead" },
+  { quote: "Ordered the celebration package for a birthday – perfect size and great snacks.", by: "Mark, Office Manager" },
+  { quote: "Fast delivery to our floor, and the tracking is super helpful.", by: "Priya, Admin" },
+];
+
+const chipClass =
+  "rounded-full bg-card px-5 py-2.5 text-[0.85rem] font-medium whitespace-nowrap text-primary shadow-soft transition-colors duration-100 hover:bg-primary hover:text-primary-foreground";
+
+function SectionHeader({ title, link }: { title: string; link?: React.ReactNode }) {
+  return (
+    <div className="mb-6 flex items-center justify-between">
+      <h2 className="text-2xl text-primary">{title}</h2>
+      {link}
+    </div>
+  );
+}
+
+const moreLink = "text-[0.95rem] font-medium text-orange hover:underline";
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div>
+      <section className="mt-8 mb-12 flex flex-col gap-8 md:flex-row md:items-center">
+        <div className="flex-1">
+          <h1 className="mb-4 text-[2.2rem] leading-[1.2] text-primary md:text-5xl md:leading-[1.2]">
+            Coffee and snacks delivered to your office
+          </h1>
+          <p className="mb-8 max-w-[500px] text-[1.05rem] text-body">
+            Fresh coffee, team meeting boxes, and office party packages delivered right to your desk. No
+            queue, no stress – just great coffee for your team.
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <PillButton asChild>
+              <Link to="/menu">Order Now</Link>
+            </PillButton>
+            <PillButton asChild variant="secondary">
+              <Link to="/packages">View Office Packages</Link>
+            </PillButton>
+          </div>
+        </div>
+        <img
+          src={hero.url}
+          alt="Takeaway coffees, croissants and sandwiches delivered to an office desk"
+          width={1280}
+          height={960}
+          fetchPriority="high"
+          className="h-[280px] w-full rounded-[32px] bg-sand-deep object-cover shadow-soft md:h-[320px] md:flex-[0.8] md:basis-0"
+        />
+      </section>
+
+      <section className="my-14">
+        <SectionHeader title="Browse categories" link={<Link to="/menu" className={moreLink}>See all</Link>} />
+        <div className="flex gap-3 overflow-x-auto pb-2">
+          {CATEGORIES.map((c) => (
+            <Link key={c} to="/menu" search={{ category: c }} className={chipClass}>
+              {c}
+            </Link>
+          ))}
+          <Link to="/packages" className={chipClass}>
+            Office Packages
+          </Link>
+        </div>
+      </section>
+
+      <section className="my-14">
+        <SectionHeader title="Popular right now" link={<Link to="/menu" className={moreLink}>View menu</Link>} />
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-4 md:grid-cols-[repeat(auto-fill,minmax(220px,1fr))]">
+          {PRODUCTS.filter((p) => p.popular)
+            .slice(0, 8)
+            .map((p) => (
+              <ProductCard key={p.id} product={p} />
+            ))}
+        </div>
+      </section>
+
+      <section className="my-14">
+        <SectionHeader title="Office party packages" link={<Link to="/packages" className={moreLink}>See all</Link>} />
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-5">
+          {PACKAGES.map((p) => (
+            <PackageCard key={p.id} pkg={p} />
+          ))}
+        </div>
+      </section>
+
+      <section className="my-14">
+        <h2 className="text-[1.8rem]">How it works</h2>
+        <div className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-6">
+          {STEPS.map((s) => (
+            <div key={s.title} className="text-center">
+              <div className="mx-auto mb-3 flex size-12 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                <s.icon className="size-5" aria-hidden />
+              </div>
+              <h4>{s.title}</h4>
+              <p className="text-[0.85rem] text-body">{s.text}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="my-14">
+        <h2 className="mb-6 text-[1.8rem]">What offices say</h2>
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">
+          {REVIEWS.map((r) => (
+            <figure key={r.by} className="rounded-[20px] bg-card p-5 shadow-soft">
+              <div className="flex gap-0.5 text-orange" aria-label="5 out of 5 stars">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <Star key={i} className="size-4 fill-current" aria-hidden />
+                ))}
+              </div>
+              <blockquote className="my-2 text-body">"{r.quote}"</blockquote>
+              <figcaption className="font-semibold text-body">– {r.by}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className="my-14">
+        <div className="rounded-[20px] bg-primary p-5 shadow-soft">
+          <h3 className="text-[1.3rem] text-primary-foreground">Delivery area</h3>
+          <p className="text-sand">
+            We currently deliver to offices within 10 km. Delivery fee: within 3 km ₹29, 3–6 km ₹49, 6–10 km
+            ₹79. Over 10 km – contact us.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }
