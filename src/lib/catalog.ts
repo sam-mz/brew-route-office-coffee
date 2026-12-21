@@ -18,7 +18,7 @@ import cappuccinoPhoto from "@/assets/menu/cappuccino.jpg.asset.json";
 import lattePhoto from "@/assets/menu/caffe-latte.jpg.asset.json";
 import americanoPhoto from "@/assets/menu/americano.jpg.asset.json";
 import filterCoffeePhoto from "@/assets/menu/filter-coffee.jpg.asset.json";
-import icedLattePhoto from "@/assets/menu/iced-cookie-latte.jpg.asset.json";
+import icedLattePhoto from "@/assets/menu/iced-cookie-latte-full-cup.jpg.asset.json";
 import coldBrewPhoto from "@/assets/menu/cold-brew-glass.jpg.asset.json";
 import frappeMochaPhoto from "@/assets/menu/frappe-mocha.jpg.asset.json";
 import masalaChaiPhoto from "@/assets/menu/masala-chai.jpg.asset.json";
