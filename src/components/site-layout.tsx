@@ -39,7 +39,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               to={item.to}
               activeOptions={{ exact: item.to === "/" }}
               activeProps={{ className: "text-orange" }}
-              className="text-[0.95rem] font-medium transition-colors hover:text-orange"
+              className="brew-nav text-[0.95rem] font-medium hover:text-orange"
             >
               {item.label}
             </Link>
@@ -53,7 +53,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           <Link
             to="/cart"
             aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}
-            className="relative hidden size-10 items-center justify-center rounded-full bg-card text-primary shadow-soft md:flex"
+            activeProps={{ className: "text-orange" }}
+            className="brew-control relative hidden size-10 items-center justify-center rounded-full bg-card text-primary shadow-soft md:flex"
           >
             <ShoppingBag className="size-5" aria-hidden />
             {count > 0 && (
@@ -67,7 +68,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </PillButton>
           <button
             type="button"
-            className="cursor-pointer text-primary md:hidden"
+            className="brew-control flex size-11 cursor-pointer items-center justify-center rounded-full text-primary md:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
@@ -78,13 +79,13 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       </header>
 
       {open && (
-        <nav className="flex flex-col gap-3 border-b border-foreground/5 bg-card px-6 pt-4 pb-6 md:hidden" aria-label="Mobile">
+        <nav className="brew-menu flex flex-col gap-3 border-b border-foreground/5 bg-card px-6 pt-4 pb-6 md:hidden" aria-label="Mobile">
           {NAV.map((item) => (
-            <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className="py-1.5 font-medium">
+            <Link key={item.to} to={item.to} activeOptions={{ exact: item.to === "/" }} activeProps={{ className: "text-orange" }} onClick={() => setOpen(false)} className="brew-nav w-fit py-1.5 font-medium">
               {item.label}
             </Link>
           ))}
-          <Link to="/cart" onClick={() => setOpen(false)} className="py-1.5 font-bold">
+          <Link to="/cart" activeProps={{ className: "text-orange" }} onClick={() => setOpen(false)} className="brew-nav w-fit py-1.5 font-bold">
             Cart{count > 0 ? ` (${count})` : ""}
           </Link>
         </nav>
@@ -134,7 +135,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               activeOptions={{ exact: item.to === "/" }}
               activeProps={{ className: "text-orange" }}
               inactiveProps={{ className: "text-muted-foreground" }}
-              className="relative flex flex-col items-center gap-0.5 text-[0.7rem]"
+              className="brew-bottom-nav relative flex min-w-14 flex-col items-center gap-0.5 rounded-2xl px-3 py-1 text-[0.7rem]"
             >
               <Icon className="size-5" aria-hidden />
               {item.label}

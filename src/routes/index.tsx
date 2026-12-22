@@ -31,7 +31,7 @@ const REVIEWS = [
 ];
 
 const chipClass =
-  "rounded-full bg-card px-5 py-2.5 text-[0.85rem] font-medium whitespace-nowrap text-primary shadow-soft transition-colors duration-100 hover:bg-primary hover:text-primary-foreground";
+  "brew-control rounded-full bg-card px-5 py-2.5 text-[0.85rem] font-medium whitespace-nowrap text-primary shadow-soft hover:bg-primary hover:text-primary-foreground";
 
 function SectionHeader({ title, link }: { title: string; link?: React.ReactNode }) {
   return (

@@ -9,7 +9,7 @@ import { addToCart } from "@/lib/store";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <article className="flex flex-col rounded-3xl bg-card p-4 shadow-soft transition-transform duration-100 hover:-translate-y-[3px]">
+    <article className="brew-card flex flex-col rounded-3xl bg-card p-4 shadow-soft">
       <img
         src={product.image}
         alt={product.name}
@@ -35,7 +35,7 @@ export function ProductCard({ product }: { product: Product }) {
             addToCart(product.id);
             toast.success(`${product.name} added to cart`);
           }}
-          className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-orange text-orange-foreground transition-colors hover:bg-orange-hover"
+          className="brew-control flex size-10 cursor-pointer items-center justify-center rounded-full bg-orange text-orange-foreground hover:bg-orange-hover"
         >
           <Plus className="size-4" aria-hidden />
         </button>
@@ -46,7 +46,7 @@ export function ProductCard({ product }: { product: Product }) {
 
 export function PackageCard({ pkg, detailed = false }: { pkg: OfficePackage; detailed?: boolean }) {
   return (
-    <article className="flex flex-col justify-between rounded-3xl bg-card p-6 shadow-soft">
+    <article className="brew-card flex flex-col justify-between rounded-3xl bg-card p-6 shadow-soft">
       <div>
         <span className="rounded-full bg-sand px-2.5 py-1 text-[0.7rem] font-semibold tracking-wide text-primary uppercase">
           Serves {pkg.serves}

@@ -5,16 +5,16 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const pillButtonVariants = cva(
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
+  "brew-control inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-semibold whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         primary:
-          "bg-primary text-primary-foreground shadow-brand hover:-translate-y-px hover:bg-primary-hover",
+          "bg-primary text-primary-foreground shadow-brand hover:bg-primary-hover",
         secondary:
           "border border-primary/10 bg-card text-primary shadow-soft hover:border-primary hover:bg-cream-hover",
         orange:
-          "bg-orange text-orange-foreground shadow-orange hover:-translate-y-px hover:bg-orange-hover",
+          "bg-orange text-orange-foreground shadow-orange hover:bg-orange-hover",
       },
       size: {
         default: "px-7 py-3.5 text-[0.95rem]",
