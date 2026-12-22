@@ -3,6 +3,7 @@ import { CheckCircle2, Clock, MapPin, Smartphone, Star } from "lucide-react";
 
 import hero from "@/assets/hero-office-coffee.jpg.asset.json";
 import { PillButton } from "@/components/pill-button";
+import { CafeReveal } from "@/components/cafe-reveal";
 import { PackageCard, ProductCard } from "@/components/product-card";
 import { CATEGORIES, PACKAGES, PRODUCTS } from "@/lib/catalog";
 import { seo } from "@/lib/seo";
@@ -48,7 +49,7 @@ function Index() {
   return (
     <div>
       <section className="mt-8 mb-12 flex flex-col gap-8 md:flex-row md:items-center">
-        <div className="flex-1">
+        <div className="cafe-enter flex-1">
           <h1 className="mb-4 text-[2.2rem] leading-[1.2] text-primary md:text-5xl md:leading-[1.2]">
             Coffee and snacks delivered to your office
           </h1>
@@ -75,7 +76,7 @@ function Index() {
         />
       </section>
 
-      <section className="my-14">
+      <CafeReveal><section className="my-14">
         <SectionHeader title="Browse categories" link={<Link to="/menu" className={moreLink}>See all</Link>} />
         <div className="flex gap-3 overflow-x-auto pb-2">
           {CATEGORIES.map((c) => (
@@ -87,9 +88,9 @@ function Index() {
             Office Packages
           </Link>
         </div>
-      </section>
+      </section></CafeReveal>
 
-      <section className="my-14">
+      <CafeReveal><section className="my-14">
         <SectionHeader title="Popular right now" link={<Link to="/menu" className={moreLink}>View menu</Link>} />
         <div className="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-4 md:grid-cols-[repeat(auto-fill,minmax(220px,1fr))]">
           {PRODUCTS.filter((p) => p.popular)
@@ -98,16 +99,16 @@ function Index() {
               <ProductCard key={p.id} product={p} />
             ))}
         </div>
-      </section>
+      </section></CafeReveal>
 
-      <section className="my-14">
+      <CafeReveal><section className="my-14">
         <SectionHeader title="Office party packages" link={<Link to="/packages" className={moreLink}>See all</Link>} />
         <div className="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-5">
           {PACKAGES.map((p) => (
             <PackageCard key={p.id} pkg={p} />
           ))}
         </div>
-      </section>
+      </section></CafeReveal>
 
       <section className="my-14">
         <h2 className="text-[1.8rem]">How it works</h2>
