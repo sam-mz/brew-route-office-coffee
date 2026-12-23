@@ -1,7 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2, Clock, MapPin, Smartphone, Star } from "lucide-react";
 
-import hero from "@/assets/hero-office-coffee.jpg.asset.json";
+import beansPoster from "@/assets/video/coffee-beans-loop-poster.jpg.asset.json";
+import beansLoop from "@/assets/video/coffee-beans-loop.mp4.asset.json";
+import pourPoster from "@/assets/video/coffee-pour-loop-poster.jpg.asset.json";
+import pourLoop from "@/assets/video/coffee-pour-loop.mp4.asset.json";
+import { LoopVideo } from "@/components/loop-video";
 import { PillButton } from "@/components/pill-button";
 import { CafeReveal } from "@/components/cafe-reveal";
 import { PackageCard, ProductCard } from "@/components/product-card";
@@ -66,13 +70,11 @@ function Index() {
             </PillButton>
           </div>
         </div>
-        <img
-          src={hero.url}
-          alt="Takeaway coffees, croissants and sandwiches delivered to an office desk"
-          width={1280}
-          height={960}
-          fetchPriority="high"
-          className="h-[280px] w-full rounded-[32px] bg-sand-deep object-cover shadow-soft md:h-[320px] md:flex-[0.8] md:basis-0"
+        <LoopVideo
+          src={pourLoop.url}
+          poster={pourPoster.url}
+          label="Hot coffee being poured into a glass cup"
+          className="h-[280px] w-full rounded-[32px] shadow-soft md:h-[320px] md:flex-[0.8] md:basis-0"
         />
       </section>
 
@@ -98,6 +100,28 @@ function Index() {
             .map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}
+        </div>
+      </section></CafeReveal>
+
+      <CafeReveal><section className="my-14">
+        <div className="relative isolate overflow-hidden rounded-[32px] bg-primary shadow-soft">
+          <LoopVideo
+            src={beansLoop.url}
+            poster={beansPoster.url}
+            label="Roasted coffee beans falling in slow motion"
+            className="h-[260px] w-full bg-primary md:h-[340px]"
+          />
+          <div className="pointer-events-none absolute inset-0 flex flex-col justify-center bg-linear-to-r from-primary/85 via-primary/40 to-transparent p-7 md:p-12">
+            <h2 className="max-w-[420px] text-[1.7rem] leading-tight text-primary-foreground md:text-[2.2rem]">
+              Great coffee starts with the bean
+            </h2>
+            <p className="mt-2 max-w-[380px] text-sand">Brewed for your team and brought to your floor.</p>
+            <div className="pointer-events-auto mt-5">
+              <PillButton asChild variant="secondary" size="small">
+                <Link to="/menu">Explore the menu</Link>
+              </PillButton>
+            </div>
+          </div>
         </div>
       </section></CafeReveal>
 

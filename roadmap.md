@@ -2,4 +2,4 @@
 
 - [x] Add lightweight café micro-animations without changing drink-photo framing or ordering.
 - [x] Add a reference-inspired, clearly labeled Track Order demo illustration.
-- [ ] Add short café video loops — waiting for the owner’s choice of uploaded clips or generated footage.
+- [x] Add two short café video loops from the owner's clips: coffee pour at the top, falling beans mid-page.
