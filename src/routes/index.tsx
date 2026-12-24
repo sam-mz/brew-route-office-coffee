@@ -3,8 +3,8 @@ import { CheckCircle2, Clock, MapPin, Smartphone, Star } from "lucide-react";
 
 import beansPoster from "@/assets/video/coffee-beans-loop-poster.jpg.asset.json";
 import beansLoop from "@/assets/video/coffee-beans-loop.mp4.asset.json";
-import pourPoster from "@/assets/video/coffee-pour-loop-poster.jpg.asset.json";
-import pourLoop from "@/assets/video/coffee-pour-loop.mp4.asset.json";
+import pourPoster from "@/assets/video/coffee-snacks-pour-loop-poster.jpg.asset.json";
+import pourLoop from "@/assets/video/coffee-snacks-pour-loop.mp4.asset.json";
 import { LoopVideo } from "@/components/loop-video";
 import { PillButton } from "@/components/pill-button";
 import { CafeReveal } from "@/components/cafe-reveal";
@@ -73,7 +73,7 @@ function Index() {
         <LoopVideo
           src={pourLoop.url}
           poster={pourPoster.url}
-          label="Hot coffee being poured into a glass cup"
+          label="Hot coffee being poured into a clear mug beside a box of croissants and sandwiches"
           className="h-[280px] w-full rounded-[32px] shadow-soft md:h-[320px] md:flex-[0.8] md:basis-0"
         />
       </section>
